@@ -15,6 +15,7 @@ Follow these steps to run inference on Holosoma.
 Open a terminal and source the BXI workspace, then start the hardware node(robot computer):
 
 ```bash
+sudo su
 source /opt/bxi/bxi_ros2_pkg/setup.bash
 ros2 launch hardware_elf3 hardware_elf3_launch.py
 ```
@@ -24,6 +25,7 @@ ros2 launch hardware_elf3 hardware_elf3_launch.py
 In a new terminal, source the BXI environment again and execute the policy script. Replace xxx with the actual path to your policy script and any required arguments:
 
 ```bash
+sudo su
 source /opt/bxi/bxi_ros2_pkg/setup.bash
 python xxx/run_policy.py -xxx
 ```
