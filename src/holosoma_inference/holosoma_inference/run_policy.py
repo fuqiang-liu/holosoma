@@ -20,7 +20,7 @@ from holosoma_inference.config.config_types.inference import InferenceConfig
 from holosoma_inference.config.config_values.inference import AnnotatedInferenceConfig
 from holosoma_inference.config.utils import TYRO_CONFIG
 from holosoma_inference.policies.locomotion import LocomotionPolicy
-from holosoma_inference.policies.wbt import WholeBodyTrackingPolicy
+# from holosoma_inference.policies.wbt import WholeBodyTrackingPolicy
 from holosoma_inference.utils.misc import restore_terminal_settings
 
 
@@ -100,9 +100,11 @@ def run_policy(config: InferenceConfig):
     try:
         # Determine policy class based on observation type
         actor_obs = config.observation.obs_dict.get("actor_obs", [])
-        policy_class = WholeBodyTrackingPolicy if "motion_command" in actor_obs else LocomotionPolicy
+        # policy_class = WholeBodyTrackingPolicy if "motion_command" in actor_obs else LocomotionPolicy
+        policy_class = LocomotionPolicy
         logger.info(f"Using {policy_class.__name__}")
-        policy: LocomotionPolicy | WholeBodyTrackingPolicy = policy_class(config=config)
+        # policy: LocomotionPolicy | WholeBodyTrackingPolicy = policy_class(config=config)
+        policy: LocomotionPolicy = policy_class(config=config)
 
         logger.info("✅ Policy initialized successfully!")
         _print_control_guide(policy_class, config.task.use_joystick)

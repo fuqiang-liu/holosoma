@@ -62,6 +62,7 @@ setup(
         "holosoma.sdk": [
             "unitree = holosoma_inference.sdk.unitree.unitree_interface:UnitreeInterface",
             "booster = holosoma_inference.sdk.booster.booster_interface:BoosterInterface",
+            "bxi = holosoma_inference.sdk.bxi.bxi_interface:BxiInterface",
         ],
     },
     keywords="humanoid robotics inference policy onnx",

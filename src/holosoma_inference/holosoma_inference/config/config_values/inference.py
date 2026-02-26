@@ -21,6 +21,12 @@ t1_29dof_loco = InferenceConfig(
     task=task.locomotion,
 )
 
+elf3_29dof_loco = InferenceConfig(
+    robot=robot.elf3_29dof,
+    observation=observation.loco_elf3_29dof,
+    task=task.elf3_locomotion,
+)
+
 # fmt: off
 g1_29dof_wbt = InferenceConfig(
     robot=replace(
@@ -55,6 +61,7 @@ g1_29dof_wbt = InferenceConfig(
 DEFAULTS = {
     "g1-29dof-loco": g1_29dof_loco,
     "t1-29dof-loco": t1_29dof_loco,
+    "elf3-29dof-loco": elf3_29dof_loco,
     "g1-29dof-wbt": g1_29dof_wbt,
 }
 

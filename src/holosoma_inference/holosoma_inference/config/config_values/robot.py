@@ -187,6 +187,84 @@ t1_29dof = RobotConfig(
     motion=None,
 )
 
+# =============================================================================
+# Elf3 Robot Config
+# =============================================================================
+
+elf3_29dof = RobotConfig(
+    # Identity
+    robot_type="elf3",
+    robot="elf3",
+
+    # SDK Configuration
+    sdk_type="bxi",
+    motor_type="serial",
+    message_type="HG",
+    use_sensor=False,
+
+    # Dimensions
+    num_motors=29,
+    num_joints=29,
+    num_upper_body_joints=14,
+
+    # Default Positions
+    default_dof_angles=(
+        0.0, 0.0, 0.0,  # waist
+        
+        -0.3, 0.0, 0.0, 0.6, -0.2, 0.0,  # left leg
+        -0.3, 0.0, 0.0, 0.6, -0.2, 0.0,  # right leg
+        
+        0.2, 0.2, 0.0, 0.6, 0.0, 0.0, 0.0,  # left arm
+        0.2, -0.2, 0.0, 0.6, 0.0, 0.0, 0.0,  # right arm
+    ),
+    default_motor_angles=(
+        0.0, 0.0, 0.0,  # waist
+        
+        -0.3, 0.0, 0.0, 0.6, -0.2, 0.0,  # left leg
+        -0.3, 0.0, 0.0, 0.6, -0.2, 0.0,  # right leg
+        
+        0.2, 0.2, 0.0, 0.6, 0.0, 0.0, 0.0,  # left arm
+        0.2, -0.2, 0.0, 0.6, 0.0, 0.0, 0.0,  # right arm
+    ),
+
+    # Mappings
+    motor2joint=tuple(range(29)),  # Identity mapping
+    joint2motor=tuple(range(29)),  # Identity mapping
+    dof_names=(
+        "waist_y_joint","waist_x_joint","waist_z_joint",
+
+        "l_hip_y_joint","l_hip_x_joint","l_hip_z_joint","l_knee_y_joint","l_ankle_y_joint","l_ankle_x_joint",
+        "r_hip_y_joint","r_hip_x_joint","r_hip_z_joint","r_knee_y_joint","r_ankle_y_joint","r_ankle_x_joint",
+
+        "l_shoulder_y_joint","l_shoulder_x_joint","l_shoulder_z_joint","l_elbow_y_joint",
+        "l_wrist_x_joint","l_wrist_y_joint","l_wrist_z_joint",
+
+        "r_shoulder_y_joint","r_shoulder_x_joint","r_shoulder_z_joint","r_elbow_y_joint",
+        "r_wrist_x_joint","r_wrist_y_joint","r_wrist_z_joint",
+    ),
+    dof_names_upper_body=(
+        "l_shoulder_y_joint","l_shoulder_x_joint","l_shoulder_z_joint","l_elbow_y_joint",
+        "l_wrist_x_joint","l_wrist_y_joint","l_wrist_z_joint",
+
+        "r_shoulder_y_joint","r_shoulder_x_joint","r_shoulder_z_joint","r_elbow_y_joint",
+        "r_wrist_x_joint","r_wrist_y_joint","r_wrist_z_joint",
+    ),
+    dof_names_lower_body=(
+        "waist_y_joint","waist_x_joint","waist_z_joint",
+
+        "l_hip_y_joint","l_hip_x_joint","l_hip_z_joint","l_knee_y_joint","l_ankle_y_joint","l_ankle_x_joint",
+        "r_hip_y_joint","r_hip_x_joint","r_hip_z_joint","r_knee_y_joint","r_ankle_y_joint","r_ankle_x_joint",
+    ),
+
+    # Link Names
+    torso_link_name="torso_link",
+    left_hand_link_name="l_wrist_z_link",
+    right_hand_link_name="r_wrist_z_link",
+
+    weak_motor_joint_index=None,
+    motion=None,
+)
+
 
 # =============================================================================
 # Default Configurations Dictionary
@@ -195,6 +273,7 @@ t1_29dof = RobotConfig(
 DEFAULTS = {
     "g1-29dof": g1_29dof,
     "t1-29dof": t1_29dof,
+    "elf3-29dof": elf3_29dof,
 }
 """Dictionary of all available robot configurations.
 

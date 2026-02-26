@@ -118,7 +118,7 @@ class BasePolicy:
         self.obs_buf_dict: dict[str, np.ndarray] = {}
 
         for group, term_names in self.obs_dict.items():
-            self.obs_terms_sorted[group] = sorted(term_names)
+            self.obs_terms_sorted[group] = term_names #sorted(term_names) #TODO fix
             history_len = self.history_length_dict.get(group, 1)
             self.obs_history_buffers[group] = {}
             flattened_terms: list[np.ndarray] = []
@@ -354,16 +354,23 @@ class BasePolicy:
 
         self.onnx_input_names = input_names
         self.onnx_output_names = output_names
+        
+        print("----------------------",self.onnx_input_names)
+        print("----------------------",self.onnx_output_names)
 
         # Extract metadata from ONNX model (hard fault if fails)
         onnx_model = onnx.load(model_path)
         metadata = {}
         for prop in onnx_model.metadata_props:
-            metadata[prop.key] = json.loads(prop.value)
+            # metadata[prop.key] = json.loads(prop.value)
+            metadata[prop.key] = prop.value
 
         # Extract KP/KD from metadata (will be None if not present)
         self.onnx_kp = np.array(metadata["kp"]) if "kp" in metadata else None
         self.onnx_kd = np.array(metadata["kd"]) if "kd" in metadata else None
+        
+        print("------------------",self.onnx_kp)
+        print("--------------",self.onnx_kd)
 
         if self.onnx_kp is not None:
             logger.info(f"Loaded KP/KD from ONNX metadata: {Path(model_path).name}")
@@ -378,6 +385,8 @@ class BasePolicy:
             input_feed = {name: obs_dict[name] for name in self.onnx_input_names}
             outputs = self.onnx_policy_session.run(self.onnx_output_names, input_feed)
             return outputs[0]  # just return outputs[0] as only "action" is needed
+            
+            # return np.zeros((1, self.num_dofs))
 
         self.policy = policy_act
 
@@ -459,11 +468,23 @@ class BasePolicy:
         if self.config.task.print_observations:
             self._print_observations(obs)
 
+        # self._print_observations(obs)
+
         policy_action = self.policy(obs)
         policy_action = np.clip(policy_action, -100, 100)
 
         self.last_policy_action = policy_action.copy()
-        self.scaled_policy_action = policy_action * self.policy_action_scale
+        
+        scale_tmp=np.array([
+            0.20747244778427484, 0.15368329465501843, 0.21255949691627476,
+            0.21255949691627476, 0.21255949691627476, 0.20747244778427484, 0.21255949691627476, 0.29856655262683107, 0.375,
+            0.21255949691627476, 0.21255949691627476, 0.20747244778427484, 0.21255949691627476, 0.29856655262683107, 0.375,
+            0.20747244778427484, 0.20747244778427484, 0.3134948802581726, 0.20747244778427484,
+            0.3134948802581726, 0.3134948802581726, 0.3134948802581726,
+            0.20747244778427484, 0.20747244778427484, 0.3134948802581726, 0.20747244778427484,
+            0.3134948802581726, 0.3134948802581726, 0.3134948802581726]),
+        
+        self.scaled_policy_action = policy_action * scale_tmp #self.policy_action_scale
 
         return self.scaled_policy_action
 
