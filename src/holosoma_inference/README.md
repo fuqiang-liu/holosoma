@@ -8,6 +8,7 @@ Policy inference for humanoid robot policies.
 |:----------:|:----------:|:---:|
 | Unitree G1 | ✅         | ✅  |
 | Booster T1 | ✅         | ❌  |
+| BXI   Elf3 | ✅         | ❌  |
 
 | Simulator               | Locomotion | WBT |
 |:-----------------------:|:----------:|:---:|
@@ -107,6 +108,25 @@ python3 src/holosoma_inference/holosoma_inference/run_policy.py inference:g1-29d
     --task.model-path wandb://my-username/my-project/run-abc123/fastsac_g1_29dof.onnx \
     --task.use-joystick \
     --task.interface eth0
+```
+
+**Example with Elf3 locomotion:**
+
+1. Launch the Hardware Interface
+
+Open a terminal and source the BXI workspace, then start the hardware node(robot computer):
+
+```bash
+source /opt/bxi/bxi_ros2_pkg/setup.bash
+ros2 launch hardware_elf3 hardware_elf3_launch.py
+```
+
+2. Run Inference
+
+In a new terminal, source the BXI environment again and execute the policy script. 
+```bash
+source scripts/source_inference_setup.sh
+bash ./bxi_run_elf3.sh
 ```
 
 **Example with Wandb HTTPS URL:**
