@@ -45,8 +45,8 @@ class BxiInterface(BaseInterface):
         self._kp_level = 1.0
         self._kd_level = 1.0
 
-        # Default to "hardware/" for real-robot deployment.
-        self._topic_prefix = "hardware/" #"simulation/"
+        print("interface_str: ", interface_str)
+        self._topic_prefix = interface_str
 
         self._init_ros2()
 

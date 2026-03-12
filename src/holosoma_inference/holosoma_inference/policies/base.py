@@ -355,8 +355,8 @@ class BasePolicy:
         self.onnx_input_names = input_names
         self.onnx_output_names = output_names
         
-        print("----------------------",self.onnx_input_names)
-        print("----------------------",self.onnx_output_names)
+        print("---onnx_input_names---",self.onnx_input_names)
+        print("---onnx_output_names---",self.onnx_output_names)
 
         # Extract metadata from ONNX model (hard fault if fails)
         onnx_model = onnx.load(model_path)
@@ -366,11 +366,11 @@ class BasePolicy:
             metadata[prop.key] = prop.value
 
         # Extract KP/KD from metadata (will be None if not present)
-        self.onnx_kp = np.array(metadata["kp"]) if "kp" in metadata else None
-        self.onnx_kd = np.array(metadata["kd"]) if "kd" in metadata else None
+        self.onnx_kp = np.array(metadata["joint_stiffness"]) if "joint_stiffness" in metadata else None
+        self.onnx_kd = np.array(metadata["joint_damping"]) if "joint_damping" in metadata else None
         
-        print("------------------",self.onnx_kp)
-        print("--------------",self.onnx_kd)
+        print("---onnx_kp---",self.onnx_kp)
+        print("---onnx_kd---",self.onnx_kd)
 
         if self.onnx_kp is not None:
             logger.info(f"Loaded KP/KD from ONNX metadata: {Path(model_path).name}")

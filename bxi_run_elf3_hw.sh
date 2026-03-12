@@ -1,4 +1,4 @@
-python3 src/holosoma_inference/holosoma_inference/run_policy.py inference:elf3-29dof-loco \
-    --task.model-path src/holosoma_inference/holosoma_inference/models/loco/elf3_29dof/2026-01-14_16-27-08.onnx \
+python3 src/holosoma_inference/holosoma_inference/run_policy.py inference:elf3-29dof-loco-hw \
+    --task.model-path src/holosoma_inference/holosoma_inference/models/loco/elf3_29dof/2026-03-12_13-45-57.onnx \
     --robot.motor-kp 108.448 162.672 176.421 176.421 176.421 54.224 176.421 33.493 10.000 176.421 176.421 54.224 176.421 33.493 10.000 54.224 54.224 16.747 54.224 16.747 16.747 16.747 54.224 54.224 16.747 54.224 16.747 16.747 16.747 \
     --robot.motor-kd 6.904 10.356 11.231 11.231 11.231 3.452 11.231 2.132 1.000 11.231 11.231 3.452 11.231 2.132 1.000 3.452 3.452 1.066 3.452 1.066 1.066 1.066 3.452 3.452 1.066 3.452 1.066 1.066 1.066
