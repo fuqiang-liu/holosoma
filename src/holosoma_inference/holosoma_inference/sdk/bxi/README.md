@@ -54,6 +54,7 @@ ros2 launch hardware_elf3 hardware_elf3_launch.py # run hardware node
 Open another terminal and run `holosoma`
 ```bash
 sudo su # switch to root user
+source opt/bxi/bxi_ros2_pkg/setup.bash
 cd path/to/holosoma
 bash bxi_run_elf3_hw.sh
 ```
